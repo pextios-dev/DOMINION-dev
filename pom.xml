@@ -19,7 +19,8 @@
   <properties>
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <paper.version>26.3.build.277-stable</paper.version>
+    <!-- Matches the build MockBukkit is compiled against; the JAR also runs on later 26.3 builds. -->
+    <paper.version>26.3.build.200-stable</paper.version>
     <mockbukkit.version>4.122.0</mockbukkit.version>
     <hikari.version>7.1.0</hikari.version>
     <postgresql.version>42.7.15</postgresql.version>

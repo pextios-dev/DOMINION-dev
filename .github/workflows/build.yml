@@ -1,0 +1,64 @@
+name: build
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: dominion
+          POSTGRES_USER: dominion
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dominion" --health-interval 5s --health-retries 20
+    env:
+      DOMINION_DB_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build and test
+        run: |
+          set -o pipefail
+          mvn -B -ntp verify 2>&1 | tee build.log
+      - name: Check that the JAR migrates an empty database
+        run: |
+          set -o pipefail
+          PGPASSWORD="$DOMINION_DB_PASSWORD" createdb -h localhost -U dominion jarcheck
+          slf4j="$(find ~/.m2/repository/org/slf4j/slf4j-api -name 'slf4j-api-*.jar' | sort -V | tail -1)"
+          DOMINION_DB_URL=jdbc:postgresql://localhost:5432/jarcheck \
+            java -cp "dominion-paper/target/Dominion.jar:$slf4j" \
+            io.github.pextiosdev.dominion.persistence.MigrateMain 2>&1 | tee -a build.log
+          grep -q "Migrations applied: 1" build.log
+      - name: Start a real Paper server
+        # Runs only if the repository owner accepted the Minecraft EULA with a repository variable.
+        if: vars.ACCEPT_MINECRAFT_EULA == 'true'
+        env:
+          ACCEPT_MINECRAFT_EULA: ${{ vars.ACCEPT_MINECRAFT_EULA }}
+        run: |
+          set -o pipefail
+          scripts/smoke-test.sh 2>&1 | tee -a build.log
+      - name: Report errors as annotations
+        if: failure()
+        run: |
+          grep -E '\[ERROR\]|FAIL|Exception|SEVERE|Caused by' build.log | head -40 > errors.txt || tail -40 build.log > errors.txt
+          message="$(sed 's/%/%25/g' errors.txt | awk '{printf "%s%%0A", $0}')"
+          echo "::error title=Build log::${message}"
+      - uses: actions/upload-artifact@v5
+        if: success()
+        with:
+          name: Dominion
+          path: dominion-paper/target/Dominion.jar

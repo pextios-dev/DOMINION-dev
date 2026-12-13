@@ -1,0 +1,19 @@
+name: Dominion
+version: '${project.version}'
+main: io.github.pextiosdev.dominion.paper.DominionPlugin
+api-version: '26.3'
+description: DOMINION - The Living World
+commands:
+  dominion:
+    description: Informations et administration DOMINION
+    usage: /dominion [version|status|reload]
+permissions:
+  dominion.command.version:
+    description: Voir la version
+    default: true
+  dominion.command.status:
+    description: Voir l'état des services
+    default: op
+  dominion.command.reload:
+    description: Recharger la configuration et les messages
+    default: op

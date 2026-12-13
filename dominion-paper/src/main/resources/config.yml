@@ -1,0 +1,13 @@
+# DOMINION - configuration. Le mot de passe de la base ne s'écrit JAMAIS ici.
+database:
+  host: localhost
+  port: 5432
+  name: dominion
+  user: dominion
+  # Nom de la variable d'environnement qui contient le mot de passe.
+  password-env: DOMINION_DB_PASSWORD
+  pool-size: 10
+
+sessions:
+  # Fréquence d'enregistrement du temps de jeu (10 à 300 secondes).
+  heartbeat-seconds: 60

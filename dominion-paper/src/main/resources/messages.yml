@@ -1,0 +1,10 @@
+# Textes affichés aux joueurs (format MiniMessage).
+welcome: "<gold>Bienvenue sur DOMINION</gold><gray>, {name}.</gray>"
+version: "<gold>DOMINION</gold> <gray>version {version}</gray>"
+status-ok: "<gray>Base de données :</gray> <green>disponible</green> <gray>| Sessions ouvertes : {online}</gray>"
+status-degraded: "<gray>Base de données :</gray> <red>indisponible</red> <gray>| Sessions ouvertes : {online}</gray>"
+reload-done: "<green>Configuration et messages rechargés.</green> <gray>La base exige un redémarrage.</gray>"
+reload-failed: "<red>Rechargement refusé : {error}</red>"
+no-permission: "<red>Vous n'avez pas la permission.</red>"
+unavailable: "<red>DOMINION n'a pas démarré. Consultez la console.</red>"
+lockdown: "<red>Le serveur DOMINION est en maintenance. Réessayez plus tard.</red>"

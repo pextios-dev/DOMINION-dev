@@ -1,0 +1,6 @@
+target/
+*.class
+.idea/
+*.iml
+.env
+dependency-reduced-pom.xml

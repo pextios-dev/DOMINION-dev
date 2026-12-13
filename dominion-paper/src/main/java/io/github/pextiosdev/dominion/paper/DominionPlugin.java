@@ -28,7 +28,8 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class DominionPlugin extends JavaPlugin {
+// Not final: MockBukkit subclasses the plugin to load it in tests.
+public class DominionPlugin extends JavaPlugin {
     private static final Duration SHUTDOWN_WAIT = Duration.ofSeconds(15);
 
     private volatile Settings settings;
